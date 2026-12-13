@@ -78,8 +78,23 @@ Each backtest writes `results/summary.md` (a Markdown table you can paste here) 
 
 ### Real data
 
-<!-- Run: python main.py backtest --days 30 --lower ... --upper ... and paste results/summary.md here -->
-_TODO: paste the output of a real BTC/USDT backtest here, together with `results/backtest.png`._
+`python main.py backtest --days 30 --range-pct 8 --grids 10` on Binance BTC/USDT 1h candles, **2026-11-13 → 2026-12-13** (719 candles). The grid was ±8% around the first price (63,579.51 – 74,636.81 USDT, step 1.74%), with 1,000 USDT and a 0.10% fee.
+
+| Metric | Value |
+|---|---|
+| Price change | 69,108.16 → 48,241.74 (**-30.19%**) |
+| Grid fills (buys / sells) | 13 (9 / 4) |
+| Completed round trips | 4 (≈ 1.45 USDT each) |
+| Realized grid profit | +5.77 USDT |
+| Unrealized inventory P&L | -285.49 USDT |
+| Fees paid | 1.78 USDT |
+| **Total P&L** | **-279.72 USDT (-27.97%)** |
+| Buy & hold return | -30.26% |
+| Max drawdown (bot / hold) | 38.44% / 40.59% |
+| Time above / below grid | 0.0% / 81.6% of candles |
+| Final holdings | 0.014811 BTC + 5.77 USDT |
+
+This month was a real-world version of the synthetic "crash" scenario below. BTC fell about 30% and spent 81.6% of the period **below** the grid. The bot filled all of its buy orders on the way down, ended up holding almost only BTC, and stopped trading. It made only 4 round trips, and its +5.77 USDT of grid profit is tiny next to the -285 USDT inventory loss. It lost slightly less than buy & hold (-28.0% vs -30.3%) only because about half of the capital was still in USDT when the drop started.
 
 ### Stress test on synthetic markets
 

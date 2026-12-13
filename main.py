@@ -50,7 +50,7 @@ def cmd_backtest(args) -> None:
     report = format_report(res, title)
     print("\n" + report)
     os.makedirs(args.out, exist_ok=True)
-    with open(os.path.join(args.out, "summary.md"), "w") as f:
+    with open(os.path.join(args.out, "summary.md"), "w", encoding="utf-8") as f:
         f.write(report)
     if not args.no_plot:
         path = plot_result(res, os.path.join(args.out, "backtest.png"), title)
@@ -79,7 +79,7 @@ def cmd_scenarios(args) -> None:
             plot_result(res, os.path.join(out, f"{sc}.png"), f"Synthetic '{sc}' market")
     text = "\n".join(table)
     print("\n" + text + "\n")
-    with open(os.path.join(out, "summary.md"), "w") as f:
+    with open(os.path.join(out, "summary.md"), "w", encoding="utf-8") as f:
         f.write(text + "\n\n" + "\n".join(reports))
     print(f"Reports and charts saved to {out}/")
 

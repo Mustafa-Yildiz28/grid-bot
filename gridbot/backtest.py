@@ -48,14 +48,14 @@ def fetch_ohlcv(symbol: str, timeframe: str = "1h", days: int = 30,
 
 def save_csv(rows: List[Candle], path: str) -> None:
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    with open(path, "w", newline="") as f:
+    with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["timestamp", "open", "high", "low", "close", "volume"])
         w.writerows(rows)
 
 
 def load_csv(path: str) -> List[Candle]:
-    with open(path, newline="") as f:
+    with open(path, newline="", encoding="utf-8") as f:
         reader = csv.reader(f)
         next(reader)
         return [[float(x) for x in r[:6]] for r in reader if r]
