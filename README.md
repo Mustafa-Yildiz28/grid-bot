@@ -94,6 +94,8 @@ Each backtest writes `results/summary.md` (a Markdown table you can paste here) 
 | Time above / below grid | 0.0% / 81.6% of candles |
 | Final holdings | 0.014811 BTC + 5.77 USDT |
 
+![Real BTC/USDT backtest](docs/real-backtest.png)
+
 This month was a real-world version of the synthetic "crash" scenario below. BTC fell about 30% and spent 81.6% of the period **below** the grid. The bot filled all of its buy orders on the way down, ended up holding almost only BTC, and stopped trading. It made only 4 round trips, and its +5.77 USDT of grid profit is tiny next to the -285 USDT inventory loss. It lost slightly less than buy & hold (-28.0% vs -30.3%) only because about half of the capital was still in USDT when the drop started.
 
 ### Stress test on synthetic markets
